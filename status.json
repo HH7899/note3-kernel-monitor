@@ -1,1 +1,1 @@
-{"ts":1798817685,"age_sec":0,"objs":603,"total":2662,"pct":31,"cur":"kernel/compat.o","make":1,"clang":1,"image":false,"imgsz":0,"dtbs":461,"errs":0,"boot_since":"2027-01-01 22:49:29","uptime_min":45,"line":"  CC      kernel/compat.o","round_start":"2027-01-01 23:04:00"}
+{"ts":1798817709,"age_sec":1,"objs":623,"total":2662,"pct":32,"cur":"kernel/cgroup/namespace.o","make":1,"clang":1,"image":false,"imgsz":0,"dtbs":461,"errs":0,"boot_since":"2027-01-01 22:49:29","uptime_min":46,"line":"  CC      kernel/cgroup/namespace.o","round_start":"2027-01-01 23:04:00"}
