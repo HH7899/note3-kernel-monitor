@@ -1,2 +1,1 @@
-{"ts":1798817997,"age_sec":1,"objs":734,"total":2662,"pct":38,"cur":"kernel/trace/trace_uprobe.o","make":1,"clang":0
-0,"image":false,"imgsz":0,"dtbs":461,"errs":0,"boot_since":"2027-01-01 22:49:29","uptime_min":50,"line":"  CC      kernel/trace/trace_uprobe.o","round_start":"2027-01-01 23:04:00"}
+{"ts": 1798818160, "age_sec": 1, "objs": 789, "total": 2662, "pct": 41, "cur": "mm/hugetlb_cma.o", "make": 1, "clang": 1, "image": false, "imgsz": 0, "dtbs": 461, "errs": 0, "boot_since": "2027-01-01 22:49:29", "uptime_min": 53, "line": "  CC      mm/hugetlb_cma.o", "round_start": "2027-01-01 23:04:00"}
