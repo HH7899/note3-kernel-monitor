@@ -1,11 +1,11 @@
 {
- "ts": 1798820131,
- "age_sec": 625,
+ "ts": 1798820149,
+ "age_sec": 644,
  "total_pct": 37,
  "stage_no": 3,
  "stage_name": "boot.img 组装",
  "stage_pct": 70,
- "action": "boot.img 已打出 31.1 MB，待核分区容量与 ramdisk",
+ "action": "boot.img 已打出 31.1MB（v0/page4096/新内核+jason dtb+A15 ramdisk），待核 boot 分区容量",
  "stages": [
   {
    "n": 1,
