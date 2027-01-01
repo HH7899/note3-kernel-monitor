@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<title>Note3 OS4 移植进度</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0f1115;color:#e8eaed;font:15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:22px 16px 40px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}
+.sub{color:#8b90a0;font-size:12.5px;margin-bottom:18px}
+.card{background:#1a1d24;border:1px solid #262a33;border-radius:14px;padding:18px;margin-bottom:14px}
+.big{font-size:52px;font-weight:700;color:#4ee06b;line-height:1}
+.big small{font-size:22px;color:#4ee06b;margin-left:2px}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #23262e;font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:#9aa0b0}
+.row span:last-child{font-weight:600;text-align:right;max-width:62%;word-break:break-all}
+.ok{color:#4ee06b}.no{color:#9aa0b0}.bad{color:#ff5c5c}
+.bar{height:10px;background:#24282f;border-radius:6px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2ecc71,#4ee06b);transition:width .6s;border-radius:6px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end}
+.hd .p{color:#4ee06b;font-size:18px;font-weight:700;text-align:right}
+.st{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #23262e;font-size:14px}
+.st:last-child{border-bottom:0}
+.st .n{color:#6a7080;width:22px;flex:none}
+.st .t{flex:1;margin-left:8px;color:#c7ccd6}
+.st .t.done{color:#e8eaed}
+.st .s{font-size:12px;padding:2px 8px;border-radius:5px;flex:none}
+.s.done{background:#14351f;color:#4ee06b}
+.s.doing{background:#332b14;color:#e6c14e}
+.s.todo{background:#24282f;color:#7d8391}
+.code{font:12px/1.55 ui-monospace,Menlo,monospace;color:#7ecbff;word-break:break-all;background:#12151a;border-radius:8px;padding:10px;margin-top:8px}
+.fresh{text-align:center;font-size:12px;color:#8b90a0;margin-top:10px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.g{background:#4ee06b}.y{background:#e6c14e}.r{background:#ff5c5c}
+.err{color:#ff5c5c;font-size:12px;text-align:center;margin-top:10px;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>Note3 OS4 移植进度</h1>
+<div class="sub">jason / SDM660 · 主线内核 7.4.0 · HyperOS 4 本体路线 · 每分钟自动刷新</div>
+
+<div class="card">
+  <div class="hd"><div><div class="big" id="tp">--<small>%</small></div>
+  <div style="color:#8b90a0;font-size:12.5px;margin-top:6px">整体进度（7 环节加权）</div></div>
+  <div class="p" id="sn">--</div></div>
+  <div class="bar"><i id="pb" style="width:0"></i></div>
+  <div style="font-size:13px;color:#9aa0b0;margin-top:12px" id="act">读取中…</div>
+</div>
+
+<div class="card">
+  <div style="font-size:13px;color:#8b90a0;margin-bottom:6px">七个环节</div>
+  <div id="stages"></div>
+</div>
+
+<div class="card">
+  <div class="row"><span>内核 Image</span><span id="img">--</span></div>
+  <div class="row"><span>boot.img</span><span id="boot">--</span></div>
+  <div class="row"><span>可刷 zip</span><span id="zip">--</span></div>
+  <div class="row"><span>真实编译错误</span><span id="errs">--</span></div>
+  <div class="row"><span>容器重启</span><span id="reb">--</span></div>
+  <div class="row"><span>本轮开机时间</span><span id="bs">--</span></div>
+</div>
+
+<div class="card">
+  <div style="font-size:13px;color:#8b90a0">当前动作</div>
+  <div class="code" id="cur">--</div>
+</div>
+
+<div class="fresh" id="fresh">正在读取…</div>
+<div class="err" id="err"></div>
+
+<script>
+var U='https://raw.githubusercontent.com/HH7899/note3-kernel-monitor/main/status2.json';
+function $(i){return document.getElementById(i)}
+function mb(n){return n?(n/1048576).toFixed(1)+' MB':''}
+function load(){
+  fetch(U+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  }).then(function(d){
+    $('tp').innerHTML=(d.total_pct||0)+'<small>%</small>';
+    $('pb').style.width=(d.total_pct||0)+'%';
+    $('sn').textContent='第 '+d.stage_no+'/7 环节 · 本节 '+d.stage_pct+'%';
+    $('act').textContent=d.action||'';
+    $('stages').innerHTML=(d.stages||[]).map(function(s){
+      var m={done:'已完成',doing:'进行中',todo:'待开始'};
+      return '<div class="st"><span class="n">'+s.n+'</span><span class="t '+s.state+'">'+s.name+'</span><span class="s '+s.state+'">'+(s.state==='doing'?s.pct+'%':m[s.state])+'</span></div>';
+    }).join('');
+    $('img').innerHTML=d.image?'<span class="ok">已生成 '+mb(d.imgsz)+'</span>':'<span class="no">未生成</span>';
+    $('boot').innerHTML=d.boot?'<span class="ok">已打出 '+mb(d.bootsz)+'</span>':'<span class="no">未生成</span>';
+    $('zip').innerHTML=d.zips>0?'<span class="ok">'+d.zips+' 个</span>':'<span class="no">暂无</span>';
+    $('errs').innerHTML=d.errs?('<span class="bad">'+d.errs+' 个</span>'):'<span class="ok">0 个</span>';
+    $('reb').innerHTML='<span class="ok">无</span>';
+    $('bs').textContent=d.boot_since||'--';
+    $('cur').textContent=d.line||d.action||'--';
+    var a=Math.max(0,(Date.now()/1000)-d.ts);
+    var lt=new Date(Date.now()-a*1000).toLocaleTimeString('zh-CN',{hour12:false});
+    var c='g',t='数据新鲜';
+    if(a>180){c='y';t='数据偏旧'}
+    if(a>600){c='r';t='数据已停'}
+    $('fresh').innerHTML='<span class="dot '+c+'"></span>'+t+' · '+lt;
+    $('err').textContent='';
+  }).catch(function(e){$('err').textContent='读取失败：'+e.message});
+}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
