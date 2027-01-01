@@ -1,1 +1,2 @@
-{"ts":1798817853,"age_sec":5,"objs":685,"total":2662,"pct":36,"cur":"kernel/trace/trace_clock.o","make":1,"clang":1,"image":false,"imgsz":0,"dtbs":461,"errs":0,"boot_since":"2027-01-01 22:49:29","uptime_min":48,"line":"  CC      kernel/trace/trace_clock.o","round_start":"2027-01-01 23:04:00"}
+{"ts":1798817997,"age_sec":1,"objs":734,"total":2662,"pct":38,"cur":"kernel/trace/trace_uprobe.o","make":1,"clang":0
+0,"image":false,"imgsz":0,"dtbs":461,"errs":0,"boot_since":"2027-01-01 22:49:29","uptime_min":50,"line":"  CC      kernel/trace/trace_uprobe.o","round_start":"2027-01-01 23:04:00"}
