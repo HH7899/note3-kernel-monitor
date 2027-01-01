@@ -1,1 +1,64 @@
-{"ts": 1798819972, "age_sec": 467, "objs": 1185, "total": 2662, "pct": 100, "cur": "modules.builtin", "make": 0, "clang": 0, "image": true, "imgsz": 30792192, "dtbs": 461, "errs": 0, "boot_since": "2027-01-01 23:05:51", "uptime_min": 67, "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image", "round_start": "2027-01-01 23:04:00"}
+{
+ "ts": 1798820058,
+ "age_sec": 553,
+ "total_pct": 37,
+ "stage_no": 3,
+ "stage_name": "boot.img 组装",
+ "stage_pct": 70,
+ "action": "boot.img 已打出 31.1 MB，待核分区容量与 ramdisk",
+ "stages": [
+  {
+   "n": 1,
+   "name": "基线盘点与镜像核验",
+   "state": "done",
+   "pct": 100
+  },
+  {
+   "n": 2,
+   "name": "内核编译 Image + dtbs",
+   "state": "done",
+   "pct": 100
+  },
+  {
+   "n": 3,
+   "name": "boot.img 组装",
+   "state": "doing",
+   "pct": 70
+  },
+  {
+   "n": 4,
+   "name": "system/vendor 适配 A17",
+   "state": "todo",
+   "pct": 0
+  },
+  {
+   "n": 5,
+   "name": "APEX/固件/fstab/包结构",
+   "state": "todo",
+   "pct": 0
+  },
+  {
+   "n": 6,
+   "name": "静态核验 + 可刷 zip",
+   "state": "todo",
+   "pct": 0
+  },
+  {
+   "n": 7,
+   "name": "GitHub 归档",
+   "state": "todo",
+   "pct": 0
+  }
+ ],
+ "image": true,
+ "imgsz": 30792192,
+ "boot": true,
+ "bootsz": 32616448,
+ "zips": 0,
+ "errs": 0,
+ "make": 0,
+ "clang": 0,
+ "boot_since": "2027-01-01 23:05:51",
+ "uptime_min": 68,
+ "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
+}
