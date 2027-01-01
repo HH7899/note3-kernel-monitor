@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note3 内核编译进度</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1115;color:#e6e8eb;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;max-width:520px;margin:0 auto}
+h1{font-size:19px;font-weight:600;margin-bottom:4px}
+.sub{font-size:12px;color:#7d8590;margin-bottom:16px}
+.card{background:#171a21;border:1px solid #232833;border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #1e232d;font-size:14px}
+.row:last-child{border:none}
+.k{color:#8b949e}.v{font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:700;color:#3fb950;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#232833;border-radius:6px;overflow:hidden;margin:12px 0 8px}
+.fill{height:100%;background:linear-gradient(90deg,#2ea043,#3fb950);width:0;transition:width .6s}
+.cur{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#58a6ff;word-break:break-all;line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px}
+.ok{background:#0d2f1a;color:#3fb950}.no{background:#2d1a1a;color:#f85149}.warn{background:#3a2a0d;color:#d29922}
+#fresh{font-size:12px;color:#7d8590;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Note3 内核编译进度</h1>
+<div class="sub">jason / SDM660 · 主线内核 7.4.0 · 自动刷新 60 秒</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="big" id="done">--</div><div class="k" style="font-size:12px">已完成目标文件</div></div>
+    <div style="text-align:right"><div class="v" id="pct">--%</div><div class="k" style="font-size:12px">本节进度</div></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="card">
+  <div class="row"><span class="k">正在编译</span><span class="v" style="max-width:62%;text-align:right" id="curfile">--</span></div>
+  <div class="row"><span class="k">make / clang 进程</span><span class="v" id="proc">--</span></div>
+  <div class="row"><span class="k">Image</span><span class="v" id="img">--</span></div>
+  <div class="row"><span class="k">dtb</span><span class="v" id="dtb">--</span></div>
+  <div class="row"><span class="k">真实编译错误</span><span class="v" id="errs">--</span></div>
+  <div class="row"><span class="k">容器重启</span><span class="v" id="reb">--</span></div>
+  <div class="row"><span class="k">本轮开机时间</span><span class="v" id="boot">--</span></div>
+</div>
+
+<div class="card"><div class="k" style="font-size:12px;margin-bottom:6px">当前编译行</div><div class="cur" id="line">--</div></div>
+<div id="fresh">加载中…</div>
+
+<script>
+const RAW='https://raw.githubusercontent.com/HH7899/note3-kernel-monitor/main/status.json';
+function set(id,v){document.getElementById(id).textContent=v}
+async function tick(){
+  try{
+    const r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    set('done',d.objs??'--');
+    const pct=d.pct??0;
+    set('pct',pct+'%');
+    document.getElementById('fill').style.width=Math.min(100,pct)+'%';
+    set('curfile',d.cur||'--');
+    set('proc',(d.make??'?')+' / '+(d.clang??'?'));
+    const img=document.getElementById('img');
+    img.innerHTML=(d.image?'已生成 <span class="tag ok">OK</span>':'未生成 <span class="tag no">等待</span>');
+    set('dtb',d.dtbs??'--');
+    set('errs',(d.errs??0)+' 个');
+    set('reb',d.rebooted?'是 <span class="tag warn">重启过</span>':'否 <span class="tag ok">正常</span>');
+    document.getElementById('reb').innerHTML=d.rebooted?'是 <span class="tag warn">重启过</span>':'否 <span class="tag ok">正常</span>';
+    set('boot',d.boot_since||'--');
+    set('line',(d.line||'--').trim());
+    const age=d.age_sec??9999;
+    const t=new Date((d.ts||0)*1000);
+    document.getElementById('fresh').innerHTML=(age<180?'● 数据新鲜 · ':(age<600?'▲ 数据偏旧 · ':'✕ 数据已停 '))+t.toLocaleTimeString('zh-CN');
+  }catch(e){
+    document.getElementById('fresh').innerHTML='✕ 读取失败：'+e.message;
+  }
+}
+tick();setInterval(tick,60000);
+</script>
+</body>
+</html>
