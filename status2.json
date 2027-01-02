@@ -1,11 +1,11 @@
 {
- "ts": 1798850662,
- "age_sec": 31157,
- "total_pct": 38,
+ "ts": 1798850725,
+ "age_sec": 31220,
+ "total_pct": 39,
  "stage_no": 3,
  "stage_name": "boot.img 组装",
- "stage_pct": 85,
- "action": "boot 分区容量已核实=64MB（官方 OS2.0.224 boot.img 67108864 字节全分区 dump），31.1MB 可刷；剩 ramdisk 需换 A17 版",
+ "stage_pct": 95,
+ "action": "boot 已组出 v2：kernel 30.85MB(Image+jason dtb)+A17 ramdisk 1.56MB，32.4MB 校验全过，64MB 分区放得下；差真机验证",
  "stages": [
   {
    "n": 1,
@@ -23,7 +23,7 @@
    "n": 3,
    "name": "boot.img 组装",
    "state": "doing",
-   "pct": 85
+   "pct": 95
   },
   {
    "n": 4,
@@ -59,6 +59,6 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 40,
+ "uptime_min": 41,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
 }
