@@ -1,6 +1,6 @@
 {
- "ts": 1798850976,
- "age_sec": 31471,
+ "ts": 1798851039,
+ "age_sec": 31534,
  "total_pct": 39,
  "stage_no": 3,
  "stage_name": "boot.img 组装",
@@ -59,6 +59,6 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 46,
+ "uptime_min": 47,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
 }
