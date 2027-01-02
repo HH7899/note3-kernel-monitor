@@ -1,6 +1,6 @@
 {
- "ts": 1798854939,
- "age_sec": 35434,
+ "ts": 1798855002,
+ "age_sec": 35497,
  "total_pct": 89,
  "stage_no": 4,
  "stage_name": "system/vendor 适配 A17",
@@ -59,6 +59,6 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 112,
+ "uptime_min": 113,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
 }
