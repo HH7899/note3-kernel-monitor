@@ -1,11 +1,11 @@
 {
- "ts": 1798852108,
- "age_sec": 32603,
- "total_pct": 50,
+ "ts": 1798852171,
+ "age_sec": 32666,
+ "total_pct": 54,
  "stage_no": 4,
  "stage_name": "system/vendor 适配 A17",
- "stage_pct": 30,
- "action": "路线修正：jason 官方 vendor 只有 SDK33（A13 HIDL），对接 A17 system 差 4 代跑不通；已找到同类供体 whyred（同 SDM660）有 HyperOS 4/Android 17 成品包，改用它做 vendor 供体",
+ "stage_pct": 40,
+ "action": "whyred 的 A17 包下载源确实拿不到（XDA 下载段在帖内，搜索只回代理短链且全失效）；改用现有材料自解：正在解 jason 官方 A13 system（2.87G zst）做 VNDK/设备库来源",
  "stages": [
   {
    "n": 1,
@@ -29,7 +29,7 @@
    "n": 4,
    "name": "system/vendor 适配 A17",
    "state": "doing",
-   "pct": 30
+   "pct": 40
   },
   {
    "n": 5,
@@ -59,9 +59,9 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 65,
+ "uptime_min": 66,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image",
- "pct": 50,
+ "pct": 54,
  "objs": 0,
  "total": 2662,
  "cur": "system/vendor 适配 A17",
