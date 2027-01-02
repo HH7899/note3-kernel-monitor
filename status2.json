@@ -1,11 +1,11 @@
 {
- "ts": 1798851417,
- "age_sec": 31911,
- "total_pct": 39,
- "stage_no": 3,
- "stage_name": "boot.img 组装",
- "stage_pct": 95,
- "action": "boot 已组出 v2：kernel 30.85MB(Image+jason dtb)+A17 ramdisk 1.56MB，32.4MB 校验全过，64MB 分区放得下；差真机验证",
+ "ts": 1798851479,
+ "age_sec": 31974,
+ "total_pct": 47,
+ "stage_no": 4,
+ "stage_name": "system/vendor 适配 A17",
+ "stage_pct": 20,
+ "action": "第4环节开工：OS4 system.img 已在手（4.0G，SDK37/release17，device 已改 jason）；jason 官方 vendor 已解出（586M ext4）；下一步处理 APEX/VNDK 对接与打包",
  "stages": [
   {
    "n": 1,
@@ -22,14 +22,14 @@
   {
    "n": 3,
    "name": "boot.img 组装",
-   "state": "doing",
-   "pct": 95
+   "state": "done",
+   "pct": 100
   },
   {
    "n": 4,
    "name": "system/vendor 适配 A17",
-   "state": "todo",
-   "pct": 0
+   "state": "doing",
+   "pct": 20
   },
   {
    "n": 5,
@@ -59,6 +59,6 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 53,
+ "uptime_min": 54,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
 }
