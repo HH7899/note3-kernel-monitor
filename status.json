@@ -1,11 +1,11 @@
 {
- "ts": 1798854311,
- "age_sec": 34806,
- "total_pct": 87,
+ "ts": 1798854374,
+ "age_sec": 34869,
+ "total_pct": 89,
  "stage_no": 4,
  "stage_name": "system/vendor 适配 A17",
- "stage_pct": 75,
- "action": "vendor 设备名已改 jason/Mi Note 3（写回 586M 镜像）；OS4 system 机型字段确认已是 jason；HIDL 库在 A17 里齐全（libhidlbase/hwbinder/fmq），旧 vendor 有落点",
+ "stage_pct": 80,
+ "action": "补进 jason 官方 fstab.qcom（system/vendor 两行加 first_stage_mount），A17 init 首次挂载有据；剩设备私有库/vintf 对齐未做",
  "stages": [
   {
    "n": 1,
@@ -29,7 +29,7 @@
    "n": 4,
    "name": "system/vendor 适配 A17",
    "state": "doing",
-   "pct": 75
+   "pct": 80
   },
   {
    "n": 5,
@@ -47,7 +47,7 @@
    "n": 7,
    "name": "GitHub 归档",
    "state": "doing",
-   "pct": 20
+   "pct": 30
   }
  ],
  "image": true,
@@ -59,9 +59,9 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 101,
+ "uptime_min": 102,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image",
- "pct": 87,
+ "pct": 89,
  "objs": 0,
  "total": 2662,
  "cur": "system/vendor 适配 A17",
