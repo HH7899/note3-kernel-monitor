@@ -1,11 +1,11 @@
 {
- "ts": 1798852298,
- "age_sec": 32792,
- "total_pct": 54,
+ "ts": 1798852360,
+ "age_sec": 32855,
+ "total_pct": 57,
  "stage_no": 4,
  "stage_name": "system/vendor 适配 A17",
- "stage_pct": 40,
- "action": "whyred 的 A17 包下载源确实拿不到（XDA 下载段在帖内，搜索只回代理短链且全失效）；改用现有材料自解：正在解 jason 官方 A13 system（2.87G zst）做 VNDK/设备库来源",
+ "stage_pct": 50,
+ "action": "jason 官方 A13 system 已解出 5.0G（53 秒）；OS4 system 4.0G + jason vendor 586M + boot 30.9M 四块材料齐，正在做 VNDK 库比对与 vendor 设备名统一",
  "stages": [
   {
    "n": 1,
@@ -29,7 +29,7 @@
    "n": 4,
    "name": "system/vendor 适配 A17",
    "state": "doing",
-   "pct": 40
+   "pct": 50
   },
   {
    "n": 5,
@@ -59,6 +59,6 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 68,
+ "uptime_min": 69,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image"
 }
