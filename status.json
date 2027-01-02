@@ -1,7 +1,7 @@
 {
- "ts": 1798852990,
- "age_sec": 33484,
- "total_pct": 82,
+ "ts": 1798853053,
+ "age_sec": 33547,
+ "total_pct": 87,
  "stage_no": 4,
  "stage_name": "system/vendor 适配 A17",
  "stage_pct": 75,
@@ -40,14 +40,14 @@
   {
    "n": 6,
    "name": "静态核验 + 可刷 zip",
-   "state": "doing",
-   "pct": 60
+   "state": "done",
+   "pct": 100
   },
   {
    "n": 7,
    "name": "GitHub 归档",
-   "state": "todo",
-   "pct": 0
+   "state": "doing",
+   "pct": 20
   }
  ],
  "image": true,
@@ -59,9 +59,9 @@
  "make": 0,
  "clang": 0,
  "boot_since": "2027-01-02 08:03:26",
- "uptime_min": 79,
+ "uptime_min": 80,
  "line": "-rwxr-xr-x 1 user user 30792192 Jan  2 00:05 /home/user/kbuild/arch/arm64/boot/Image",
- "pct": 82,
+ "pct": 87,
  "objs": 0,
  "total": 2662,
  "cur": "system/vendor 适配 A17",
